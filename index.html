@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互联网生存现状心理测试</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #2d3436;
+      --muted: #636e72;
+      --line: #dfe6e9;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --rational: #0984e3;
+      --emotional: #e84393;
+      --chill: #00b894;
+      --shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 20px; }
+
+    .screen { display: none; animation: fadeIn 0.4s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+
+    .hero { text-align: center; padding: 60px 32px; }
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 40px; }
+
+    .hero-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .feature {
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+      border-radius: 16px;
+      font-size: 0.9rem;
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 8px; }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 48px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      box-shadow: 0 8px 30px rgba(108, 92, 231, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108, 92, 231, 0.4); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .progress-text { text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+    .question-card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; margin-bottom: 20px; }
+    .question-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .question-tag { background: var(--accent-light); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .question-number { color: var(--muted); font-size: 0.85rem; }
+    .question-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option:hover { border-color: var(--accent-light); background: rgba(108, 92, 231, 0.03); }
+    .option.selected { border-color: var(--accent); background: rgba(108, 92, 231, 0.08); }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .option[data-type="rational"] .option-letter { background: rgba(9, 132, 227, 0.15); color: var(--rational); }
+    .option[data-type="emotional"] .option-letter { background: rgba(232, 67, 147, 0.15); color: var(--emotional); }
+    .option[data-type="chill"] .option-letter { background: rgba(0, 184, 148, 0.15); color: var(--chill); }
+
+    .option-text { flex: 1; font-size: 0.95rem; line-height: 1.6; }
+
+    .option-type {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .option[data-type="rational"] .option-type { background: rgba(9, 132, 227, 0.1); color: var(--rational); }
+    .option[data-type="emotional"] .option-type { background: rgba(232, 67, 147, 0.1); color: var(--emotional); }
+    .option[data-type="chill"] .option-type { background: rgba(0, 184, 148, 0.1); color: var(--chill); }
+
+    .btn-group { display: flex; gap: 12px; margin-top: 24px; }
+    .btn-secondary { background: var(--line); color: var(--text); }
+    .btn-secondary:hover { background: #d1d8e0; }
+
+    .result-hero { text-align: center; padding: 40px 32px; }
+    .result-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .result-type-rational .result-badge { background: rgba(9, 132, 227, 0.15); color: var(--rational); }
+    .result-type-emotional .result-badge { background: rgba(232, 67, 147, 0.15); color: var(--emotional); }
+    .result-type-chill .result-badge { background: rgba(0, 184, 148, 0.15); color: var(--chill); }
+    .result-type-mixed .result-badge { background: linear-gradient(135deg, rgba(9, 132, 227, 0.15), rgba(232, 67, 147, 0.15), rgba(0, 184, 148, 0.15)); color: var(--accent); }
+
+    .result-title { font-size: 2rem; margin-bottom: 12px; }
+    .result-subtitle { color: var(--muted); font-size: 1.1rem; }
+
+    .radar-section { padding: 32px; }
+    .radar-title { font-size: 1.2rem; margin-bottom: 24px; text-align: center; }
+    .radar-container { display: flex; justify-content: center; margin-bottom: 32px; }
+    #radarCanvas { max-width: 100%; }
+
+    .score-section { padding: 32px; }
+    .score-title { font-size: 1.2rem; margin-bottom: 24px; }
+    .score-item { margin-bottom: 20px; }
+    .score-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .score-name { font-weight: 600; }
+    .score-value { font-weight: 700; }
+    .score-bar { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 6px; transition: width 0.6s ease; }
+    .score-fill.rational { background: var(--rational); }
+    .score-fill.emotional { background: var(--emotional); }
+    .score-fill.chill { background: var(--chill); }
+
+    .analysis-section { padding: 32px; }
+    .analysis-title { font-size: 1.2rem; margin-bottom: 24px; }
+    .analysis-card {
+      background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .analysis-card h4 { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .analysis-card p { color: var(--muted); line-height: 1.8; }
+    .analysis-card ul { color: var(--muted); padding-left: 20px; line-height: 2; }
+
+    .dimension-section { padding: 32px; }
+    .dimension-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .dimension-card { border: 2px solid var(--line); border-radius: 16px; padding: 20px; }
+    .dimension-card h5 { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .dimension-icon { font-size: 1.5rem; }
+    .dimension-score { display: flex; gap: 8px; margin-bottom: 12px; }
+    .dimension-tag { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .tag-rational { background: rgba(9, 132, 227, 0.15); color: var(--rational); }
+    .tag-emotional { background: rgba(232, 67, 147, 0.15); color: var(--emotional); }
+    .tag-chill { background: rgba(0, 184, 148, 0.15); color: var(--chill); }
+    .dimension-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    .result-actions { padding: 24px 32px; display: flex; gap: 12px; justify-content: center; }
+
+    @media (max-width: 600px) {
+      .container { padding: 12px; }
+      .card { padding: 20px; }
+      .hero { padding: 40px 20px; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero-features { grid-template-columns: 1fr; }
+      .question-card { padding: 20px; }
+      .option { padding: 14px 16px; }
+      .option-type { display: none; }
+      .dimension-grid { grid-template-columns: 1fr; }
+    }
+
+    .disclaimer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 欢迎页 -->
+    <div id="welcomeScreen" class="screen active">
+      <div class="card hero">
+        <h1>🌐 互联网生存现状测试</h1>
+        <p class="subtitle">测测你在数字时代的生存姿态<br>是理性派、情绪派，还是摆烂大师？</p>
+        
+        <div class="hero-features">
+          <div class="feature">
+            <div class="feature-icon">📱</div>
+            <div>社交困境</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">💼</div>
+            <div>职场反应</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">⏰</div>
+            <div>拖延真相</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="startTest()">开始测试</button>
+      </div>
+      
+      <p class="disclaimer">本测试仅供娱乐，结果不具有专业心理评估效力</p>
+    </div>
+
+    <!-- 测试页 -->
+    <div id="testScreen" class="screen">
+      <div class="card">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">第 1 / 20 题</div>
+      </div>
+
+      <div id="questionContainer"></div>
+
+      <div class="card">
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="prevQuestion()" id="prevBtn" style="display: none">上一题</button>
+          <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn" style="margin-left: auto">下一题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="resultScreen" class="screen">
+      <div class="card result-hero" id="resultHero">
+        <div class="result-badge" id="resultBadge">测试完成</div>
+        <h2 class="result-title" id="resultTitle"></h2>
+        <p class="result-subtitle" id="resultSubtitle"></p>
+      </div>
+
+      <div class="card radar-section">
+        <h3 class="radar-title">📊 你的互联网人格雷达图</h3>
+        <div class="radar-container">
+          <canvas id="radarCanvas" width="320" height="320"></canvas>
+        </div>
+      </div>
+
+      <div class="card score-section">
+        <h3 class="score-title">🎯 三维人格倾向</h3>
+        <div id="scoreContainer"></div>
+      </div>
+
+      <div class="card analysis-section">
+        <h3 class="analysis-title">🔍 人格深度解析</h3>
+        <div id="analysisContainer"></div>
+      </div>
+
+      <div class="card dimension-section">
+        <h3 class="analysis-title">📋 五维场景表现</h3>
+        <div class="dimension-grid" id="dimensionGrid"></div>
+      </div>
+
+      <div class="card result-actions">
+        <button class="btn btn-secondary" onclick="restartTest()">重新测试</button>
+        <button class="btn btn-primary" onclick="shareResult()">分享结果</button>
+      </div>
+
+      <p class="disclaimer">本测试仅供娱乐 · 出题：小太阳 ☀️</p>
+    </div>
+  </div>
+
+  <script>
+    // 题库数据
+    var questions = [
+      {
+        id: 1,
+        dimension: "social",
+        tag: "社交",
+        situation: "你在朋友圈看到前同事发了一张精致下午茶照片，配文松弛感是最高级的自律。你刚加完班，正啃着冷掉的外卖。",
+        options: [
+          { text: "点进去看她最近动态，分析一下她是不是在装，然后关掉手机继续吃饭", type: "rational" },
+          { text: "默默截图发给闺蜜：看她装的，我emo了，然后陷入自我怀疑", type: "emotional" },
+          { text: "哦，划走。我的外卖也挺香的，反正我也装不来", type: "chill" }
+        ]
+      },
+      {
+        id: 2,
+        dimension: "social",
+        tag: "社交",
+        situation: "微信群里有人@你问在吗，你看到了但不想回，又担心显得不礼貌。",
+        options: [
+          { text: "先不回，等想到怎么回复了再说，设置个两小时后提醒", type: "rational" },
+          { text: "立刻焦虑，开始想是不是得罪人了，硬着头皮回在的，怎么了", type: "emotional" },
+          { text: "假装没看见，一小时后回刚在忙，不管对方信不信", type: "chill" }
+        ]
+      },
+      {
+        id: 3,
+        dimension: "social",
+        tag: "社交",
+        situation: "周末朋友突然约你今晚出去聚聚，但你已经换好睡衣、点好外卖、准备追剧。",
+        options: [
+          { text: "权衡一下社交价值和休息需求，婉拒并约下周", type: "rational" },
+          { text: "虽然不想去，但怕朋友失望，纠结十分钟后还是答应了", type: "emotional" },
+          { text: "直接发语音：我已经躺平了，你们吃开心，然后安心追剧", type: "chill" }
+        ]
+      },
+      {
+        id: 4,
+        dimension: "social",
+        tag: "社交",
+        situation: "你在小红书发了一条吐槽工作的笔记，结果火了，评论区有人骂你玻璃心",
+        options: [
+          { text: "把骂人的评论截图留证，删掉过分的，其他的不管，继续该干嘛干嘛", type: "rational" },
+          { text: "一条条看评论，气得睡不着，忍不住和骂他的人对线到半夜", type: "emotional" },
+          { text: "欸？原来我还挺火的。关评论通知，当没这回事", type: "chill" }
+        ]
+      },
+      {
+        id: 5,
+        dimension: "emotion",
+        tag: "情绪",
+        situation: "周一早上醒来，发现今天是阴天，而你有一堆deadline。",
+        options: [
+          { text: "起床先列个任务清单，按优先级排序，先完成最重要的三项", type: "rational" },
+          { text: "觉得世界在针对我，想请病假，躺在床上刷悲伤视频哭一会儿", type: "emotional" },
+          { text: "把闹钟关了，告诉自己再睡半小时就起，结果睡到中午", type: "chill" }
+        ]
+      },
+      {
+        id: 6,
+        dimension: "emotion",
+        tag: "情绪",
+        situation: "深夜刷到一个讲原生家庭创伤的短视频，每一条都戳中你。",
+        options: [
+          { text: "收藏了，明天找个时间系统了解一下心理学知识", type: "rational" },
+          { text: "边看边哭，转发给爸妈配文你们看看，然后陷入情绪漩涡", type: "emotional" },
+          { text: "害，谁家没点问题。刷下一个视频，搞笑的最好", type: "chill" }
+        ]
+      },
+      {
+        id: 7,
+        dimension: "emotion",
+        tag: "情绪",
+        situation: "你的生日快到了，但你不确定要不要发朋友圈提醒朋友。",
+        options: [
+          { text: "不发，真朋友会记得，不记得的提醒了也没意思", type: "rational" },
+          { text: "想发又不敢发，怕显得矫情，又希望有人主动记得", type: "emotional" },
+          { text: "过什么生日，又老了一岁。给自己买个蛋糕吃完拉倒", type: "chill" }
+        ]
+      },
+      {
+        id: 8,
+        dimension: "emotion",
+        tag: "情绪",
+        situation: "工作群里领导发了一句有些人工作态度需要改进，你觉得可能是在说你。",
+        options: [
+          { text: "先别对号入座，看看其他人反应，私下找领导确认一下", type: "rational" },
+          { text: "心跳加速，手开始抖，反复看聊天记录，一整晚睡不着觉", type: "emotional" },
+          { text: "爱说谁就说谁吧，反正工资照发就行，开不了我", type: "chill" }
+        ]
+      },
+      {
+        id: 9,
+        dimension: "work",
+        tag: "工作",
+        situation: "下班前5分钟，老板突然说这个方案今晚必须改完。",
+        options: [
+          { text: "快速评估工作量，如果需要就点外卖加班，顺便问老板算不算调休", type: "rational" },
+          { text: "虽然内心崩溃但还是说好，边改边和朋友疯狂吐槽", type: "emotional" },
+          { text: "假装没听见，收拾东西就走，明天再说电脑没电了", type: "chill" }
+        ]
+      },
+      {
+        id: 10,
+        dimension: "work",
+        tag: "工作",
+        situation: "同事在会议上把你的想法说成是他的，领导还表扬了他。",
+        options: [
+          { text: "会后私下找同事沟通，下次在会上提前发邮件留证据", type: "rational" },
+          { text: "当场气得说不出话，会后疯狂内耗我为什么这么怂", type: "emotional" },
+          { text: "害，他不就拿个口头表扬嘛，我摸我的鱼，他卷他的", type: "chill" }
+        ]
+      },
+      {
+        id: 11,
+        dimension: "work",
+        tag: "工作",
+        situation: "你的工作软件一直显示对方正在输入...持续了十分钟。",
+        options: [
+          { text: "关掉窗口先做别的事，等对方发过来再处理", type: "rational" },
+          { text: "盯着屏幕不敢做别的，焦虑地想是不是我说错什么了", type: "emotional" },
+          { text: "对方正在输入关我什么事，我先把这集剧看完", type: "chill" }
+        ]
+      },
+      {
+        id: 12,
+        dimension: "work",
+        tag: "工作",
+        situation: "你的年假快过期了，但手上项目一直没结束。",
+        options: [
+          { text: "提前两周安排好交接，该休就休，法律规定的", type: "rational" },
+          { text: "想休又不敢休，怕被人说不负责任，最后默默作废", type: "emotional" },
+          { text: "懒得申请了，反正休了也是在家回消息，不如算了", type: "chill" }
+        ]
+      },
+      {
+        id: 13,
+        dimension: "procrastination",
+        tag: "拖延",
+        situation: "你收到一个任务，deadline是两周后。",
+        options: [
+          { text: "立刻拆分任务，每天做一点，提前三天完成留出修改时间", type: "rational" },
+          { text: "告诉自己还有两周呢，然后每天焦虑地玩手机", type: "emotional" },
+          { text: "完全不想开始，相信deadline是第一生产力的神话", type: "chill" }
+        ]
+      },
+      {
+        id: 14,
+        dimension: "procrastination",
+        tag: "拖延",
+        situation: "你的房间已经乱到找不到东西了，但周末只想躺着。",
+        options: [
+          { text: "设定番茄钟，先收拾15分钟，剩下的明天再说", type: "rational" },
+          { text: "看着乱糟糟的房间自责，但又动不起来，刷手机逃避", type: "emotional" },
+          { text: "乱就乱吧，反正一个人住，习惯了也挺好", type: "chill" }
+        ]
+      },
+      {
+        id: 15,
+        dimension: "procrastination",
+        tag: "拖延",
+        situation: "你想学一门新技能，已经收藏了100个教程视频，但一个都没看。",
+        options: [
+          { text: "删掉99个，只留一个最系统的，今晚就开始看第一节", type: "rational" },
+          { text: "每次想看都觉得来不及了，别人都会了我还不会", type: "emotional" },
+          { text: "收藏了就是学会了，我的云盘替我学了", type: "chill" }
+        ]
+      },
+      {
+        id: 16,
+        dimension: "procrastination",
+        tag: "拖延",
+        situation: "你的体检报告已经出来一周了，但一直不敢打开看。",
+        options: [
+          { text: "深呼吸打开，有问题就面对，没问题就当花钱买安心", type: "rational" },
+          { text: "反复想象最坏结果，焦虑到失眠但还是不敢看", type: "emotional" },
+          { text: "不看就没事，反正身体也没不舒服，过阵子再说", type: "chill" }
+        ]
+      },
+      {
+        id: 17,
+        dimension: "relationship",
+        tag: "关系",
+        situation: "你的对象已经3小时没回消息了，但显示2小时前在线。",
+        options: [
+          { text: "先忙自己的事，可能对方在忙，晚上再问一下", type: "rational" },
+          { text: "开始脑补是不是不爱了，忍不住发你是不是不想谈了", type: "emotional" },
+          { text: "哦，那我先打游戏去了，爱回不回", type: "chill" }
+        ]
+      },
+      {
+        id: 18,
+        dimension: "relationship",
+        tag: "关系",
+        situation: "你发现最好的朋友有了新的闺蜜，开始在朋友圈晒她们的日常。",
+        options: [
+          { text: "正常，每个人都有不同圈子，找个时间和她单独约饭维系感情", type: "rational" },
+          { text: "感觉被背叛了，开始回想我是不是做错了什么", type: "emotional" },
+          { text: "朋友嘛，来来去去很正常，我还有猫/游戏/剧", type: "chill" }
+        ]
+      },
+      {
+        id: 19,
+        dimension: "relationship",
+        tag: "关系",
+        situation: "父母打电话来催婚，你已经解释过很多次了。",
+        options: [
+          { text: "耐心听完，重申自己的规划，然后转移话题聊点别的", type: "rational" },
+          { text: "挂完电话哭一场，觉得全世界都不理解我", type: "emotional" },
+          { text: "嗯嗯啊啊应付着，左耳进右耳出，反正隔着电话线", type: "chill" }
+        ]
+      },
+      {
+        id: 20,
+        dimension: "relationship",
+        tag: "关系",
+        situation: "你的生日那天，最好的朋友忘记了，只发了一条普通的朋友圈。",
+        options: [
+          { text: "主动提醒她今天是我生日哦，看看她什么反应", type: "rational" },
+          { text: "默默伤心，决定也不记得她生日了，开始冷战", type: "emotional" },
+          { text: "害，生日而已，我自己吃个火锅也挺香的", type: "chill" }
+        ]
+      }
+    ];
+
+    // 人格类型定义
+    var personalityTypes = {
+      rational: {
+        name: "理性主导型",
+        subtitle: "行走的Excel表格 · 人间清醒担当",
+        badge: "🧮 理性派",
+        desc: "你像个行走的Excel表格，遇事不慌，先列优先级。朋友遇到问题会来找你支招，虽然有时候显得有点冷血，但关键时刻最靠谱。",
+        strengths: ["逻辑清晰，善于分析", "情绪稳定，不易冲动", "执行力强，说到做到", "善于制定计划和策略"],
+        weaknesses: ["可能显得不够共情", "有时会过度理性分析", "对自己要求过高", "可能忽视情感需求"],
+        advice: "偶尔允许自己不那么理性，情绪也是人类的重要组成部分。学会在适当的时候放松标准，给自己和他人多一些容错空间。",
+        color: "#0984e3"
+      },
+      emotional: {
+        name: "情绪主导型",
+        subtitle: "内心戏80集 · 情绪雷达在线",
+        badge: "💗 情绪派",
+        desc: "你的内心戏可以拍80集连续剧，敏感细腻，共情力强。虽然容易焦虑和内耗，但也是朋友圈的情绪雷达，能敏锐察觉别人的不开心。",
+        strengths: ["共情力强，善解人意", "情感丰富，体验深刻", "直觉敏锐，洞察人心", "有艺术和创造力"],
+        weaknesses: ["容易焦虑和内耗", "情绪波动较大", "可能过度在意他人看法", "做决定时易受情绪影响"],
+        advice: "学会建立情绪边界，不是所有情绪都需要立即反应。给自己一些缓冲时间，区分事实和情绪解读。",
+        color: "#e84393"
+      },
+      chill: {
+        name: "摆烂主导型",
+        subtitle: "佛系生活家 · 算了算了大师",
+        badge: "🍃 摆烂派",
+        desc: "算了是你的口头禅，都行是你的人生态度。看似佛系，其实是一种自我保护机制——既然控制不了，不如放轻松。",
+        strengths: ["心态平和，不易焦虑", "适应力强，随遇而安", "懂得自我保护和放松", "活在当下，享受生活"],
+        weaknesses: ["可能缺乏进取心", "有时会逃避问题", "可能错过一些机会", "在压力下容易彻底放弃"],
+        advice: "佛系不等于放弃，找到那些真正重要的事，给自己设定底线。适当的努力可以让算了变得更从容。",
+        color: "#00b894"
+      },
+      rational_emotional: {
+        name: "理性+情绪型",
+        subtitle: "纠结大师 · 道理我都懂",
+        badge: "🧠💗 纠结派",
+        desc: "脑子想得很清楚，但心里还是会难受。典型的道理我都懂，但我就是做不到。你在理性分析和情感体验之间反复横跳。",
+        strengths: ["既有逻辑又有温度", "善于深度思考", "对自己有清晰认知", "能在理性和感性间切换"],
+        weaknesses: ["容易陷入决策瘫痪", "内心冲突较多", "可能过度自我分析", "情绪消化周期较长"],
+        advice: "接受纠结本身就是你的一部分。不必追求绝对的统一，学会与矛盾共处，给自己更多耐心。",
+        color: "#6c5ce7"
+      },
+      emotional_chill: {
+        name: "情绪+摆烂型",
+        subtitle: "先焦虑后躺平 · 自愈小能手",
+        badge: "💗🍃 自愈派",
+        desc: "先焦虑一阵子，然后算了毁灭吧。情绪来得快去得也快，心态调节能力其实挺强。你是自己的心理医生。",
+        strengths: ["情绪释放能力强", "恢复速度快", "懂得自我安慰", "能在低谷中快速反弹"],
+        weaknesses: ["可能逃避深层问题", "情绪波动-平静的循环", "可能缺乏持续动力", "有时会过度自我安慰"],
+        advice: "算了可以是一种策略，但不要让它成为逃避的借口。适当面对问题，你会发现自己能处理得比想象中好。",
+        color: "#fd79a8"
+      },
+      rational_chill: {
+        name: "理性+摆烂型",
+        subtitle: "高效摸鱼大师 · 聪明的懒人",
+        badge: "🧠🍃 策略派",
+        desc: "知道怎么做最好，但选择了最舒服的方式。高效摸鱼大师，用最少的力办够用的事。你深谙性价比之道。",
+        strengths: ["善于优化流程", "懂得取舍和平衡", "效率与舒适兼顾", "有策略地达成目标"],
+        weaknesses: ["可能过于算计", "有时会低估任务难度", "可能给他人留下偷懒印象", "关键时刻可能掉链子"],
+        advice: "偶尔的全力以赴会给你带来意想不到的收获。不是所有事情都能用性价比衡量，有些投入本身就是价值。",
+        color: "#00cec9"
+      },
+      balanced: {
+        name: "均衡型",
+        subtitle: "八面玲珑 · 看心情切换",
+        badge: "⚖️ 均衡派",
+        desc: "什么风格都有一点，看心情切换。适应力强，但也可能有时候不知道自己到底想要什么。你是多面手。",
+        strengths: ["适应能力极强", "能在不同场合切换风格", "全面的应对策略", "不容易被单一模式困住"],
+        weaknesses: ["可能缺乏核心特质", "有时不知道自己想要什么", "可能显得不够坚定", "容易随波逐流"],
+        advice: "尝试找到那些你无论如何都不会妥协的底线和原则。它们会成为你均衡中的定海神针。",
+        color: "#fdcb6e"
+      }
+    };
+
+    // 维度解析
+    var dimensionAnalysis = {
+      social: {
+        name: "社交场景",
+        icon: "📱",
+        rational: "你在社交中保持理性和距离感，不会被FOMO（错失恐惧症）绑架，社交决策基于实际需求而非情绪压力。",
+        emotional: "你对社交信号高度敏感，容易被他人的动态影响情绪，在意自己在他人眼中的形象。",
+        chill: "你对社交持佛系态度，不会为了维系关系而勉强自己，更注重自己的舒适度。"
+      },
+      emotion: {
+        name: "情绪管理",
+        icon: "🧠",
+        rational: "你善于用理性管理情绪，遇到负面情绪会寻找解决方案而非沉溺其中。",
+        emotional: "你的情绪体验丰富而深刻，容易共情也容易受伤，需要更多时间来消化情绪。",
+        chill: "你的情绪调节能力较强，不会让自己长时间陷入负面情绪，懂得及时转移注意力。"
+      },
+      work: {
+        name: "职场反应",
+        icon: "💼",
+        rational: "你在职场中保持专业态度，善于维护自身权益，懂得用策略应对职场问题。",
+        emotional: "你在职场中容易受情绪影响，可能会因为焦虑或委屈而影响工作状态。",
+        chill: "你对职场持佛系态度，不会为了工作过度消耗自己，懂得划清工作和生活的边界。"
+      },
+      procrastination: {
+        name: "拖延表现",
+        icon: "⏰",
+        rational: "你有较强的时间管理能力，善于拆分任务，能够提前完成工作。",
+        emotional: "你的拖延往往伴随着焦虑，明知该做却一直逃避，形成焦虑-拖延-更焦虑的循环。",
+        chill: "你是典型的deadline战士，相信最后关头总能完成，对拖延没有太多心理负担。"
+      },
+      relationship: {
+        name: "亲密关系",
+        icon: "💕",
+        rational: "你在关系中保持理性沟通，善于解决问题而非纠结情绪，能给伴侣稳定感。",
+        emotional: "你在关系中需要大量情感确认，容易因为小事而情绪波动，渴望被理解和呵护。",
+        chill: "你在关系中保持独立空间，不会过度依赖伴侣，但也可能让对方觉得不够亲密。"
+      }
+    };
+
+    // 状态管理
+    var currentQuestion = 0;
+    var answers = [];
+
+    // 开始测试
+    function startTest() {
+      document.getElementById('welcomeScreen').classList.remove('active');
+      document.getElementById('testScreen').classList.add('active');
+      renderQuestion();
+    }
+
+    // 渲染题目
+    function renderQuestion() {
+      var q = questions[currentQuestion];
+      var container = document.getElementById('questionContainer');
+      
+      // 更新进度
+      var progress = ((currentQuestion + 1) / questions.length) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('progressText').textContent = '第 ' + (currentQuestion + 1) + ' / ' + questions.length + ' 题';
+      
+      // 渲染题目
+      var optionsHtml = '';
+      for (var i = 0; i < q.options.length; i++) {
+        var opt = q.options[i];
+        var letter = String.fromCharCode(65 + i);
+        var typeLabel = opt.type === 'rational' ? '理性' : opt.type === 'emotional' ? '情绪' : '摆烂';
+        var selected = answers[currentQuestion] === i ? 'selected' : '';
+        optionsHtml += '<div class="option ' + selected + '" data-type="' + opt.type + '" onclick="selectOption(' + i + ')">' +
+          '<div class="option-letter">' + letter + '</div>' +
+          '<div class="option-text">' + opt.text + '</div>' +
+          '<span class="option-type">' + typeLabel + '</span>' +
+        '</div>';
+      }
+      
+      container.innerHTML = '<div class="question-card">' +
+        '<div class="question-header">' +
+          '<span class="question-tag">' + q.tag + '</span>' +
+          '<span class="question-number">第 ' + q.id + ' 题</span>' +
+        '</div>' +
+        '<div class="question-text">' + q.situation + '</div>' +
+        '<div class="options">' + optionsHtml + '</div>' +
+      '</div>';
+
+      // 更新按钮状态
+      document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'block' : 'none';
+      document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? '查看结果' : '下一题';
+      document.getElementById('nextBtn').disabled = answers[currentQuestion] === undefined;
+      document.getElementById('nextBtn').style.opacity = answers[currentQuestion] === undefined ? '0.5' : '1';
+    }
+
+    // 选择选项
+    function selectOption(index) {
+      answers[currentQuestion] = index;
+      
+      // 更新选中状态
+      var optionEls = document.querySelectorAll('.option');
+      for (var i = 0; i < optionEls.length; i++) {
+        if (i === index) {
+          optionEls[i].classList.add('selected');
+        } else {
+          optionEls[i].classList.remove('selected');
+        }
+      }
+      
+      // 启用下一题按钮
+      document.getElementById('nextBtn').disabled = false;
+      document.getElementById('nextBtn').style.opacity = '1';
+    }
+
+    // 下一题
+    function nextQuestion() {
+      if (answers[currentQuestion] === undefined) return;
+      
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    // 上一题
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+      }
+    }
+
+    // 计算结果
+    function calculateResult() {
+      var rational = 0, emotional = 0, chill = 0;
+      var dimensionScores = {
+        social: { rational: 0, emotional: 0, chill: 0 },
+        emotion: { rational: 0, emotional: 0, chill: 0 },
+        work: { rational: 0, emotional: 0, chill: 0 },
+        procrastination: { rational: 0, emotional: 0, chill: 0 },
+        relationship: { rational: 0, emotional: 0, chill: 0 }
+      };
+
+      for (var i = 0; i < questions.length; i++) {
+        var q = questions[i];
+        var selected = q.options[answers[i]];
+        if (selected.type === 'rational') {
+          rational++;
+          dimensionScores[q.dimension].rational++;
+        } else if (selected.type === 'emotional') {
+          emotional++;
+          dimensionScores[q.dimension].emotional++;
+        } else {
+          chill++;
+          dimensionScores[q.dimension].chill++;
+        }
+      }
+
+      // 确定人格类型
+      var type;
+      var scores = [rational, emotional, chill];
+      var max = Math.max.apply(null, scores);
+      var dominantCount = 0;
+      for (var j = 0; j < scores.length; j++) {
+        if (scores[j] === max) dominantCount++;
+      }
+
+      if (dominantCount === 1) {
+        if (rational === max) type = 'rational';
+        else if (emotional === max) type = 'emotional';
+        else type = 'chill';
+      } else if (dominantCount === 2) {
+        if (rational === max && emotional === max) type = 'rational_emotional';
+        else if (emotional === max && chill === max) type = 'emotional_chill';
+        else type = 'rational_chill';
+      } else {
+        type = 'balanced';
+      }
+
+      return {
+        type: type,
+        scores: { rational: rational, emotional: emotional, chill: chill },
+        dimensionScores: dimensionScores
+      };
+    }
+
+    // 显示结果
+    function showResult() {
+      var result = calculateResult();
+      var typeInfo = personalityTypes[result.type];
+      
+      document.getElementById('testScreen').classList.remove('active');
+      document.getElementById('resultScreen').classList.add('active');
+      
+      // 设置结果样式
+      var hero = document.getElementById('resultHero');
+      hero.className = 'card result-hero result-type-' + result.type;
+      
+      // 设置结果内容
+      document.getElementById('resultBadge').textContent = typeInfo.badge;
+      document.getElementById('resultTitle').textContent = typeInfo.name;
+      document.getElementById('resultSubtitle').textContent = typeInfo.subtitle;
+      
+      // 渲染雷达图
+      drawRadar(result.scores, typeInfo.color);
+      
+      // 渲染分数条
+      renderScoreBars(result.scores);
+      
+      // 渲染解析
+      renderAnalysis(typeInfo);
+      
+      // 渲染维度解析
+      renderDimensions(result.dimensionScores);
+    }
+
+    // 绘制雷达图
+    function drawRadar(scores, color) {
+      var canvas = document.getElementById('radarCanvas');
+      var ctx = canvas.getContext('2d');
+      var centerX = canvas.width / 2;
+      var centerY = canvas.height / 2;
+      var radius = 100;
+      
+      // 清空画布
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // 维度标签
+      var labels = ['社交', '情绪', '工作', '拖延', '关系'];
+      var dimensions = ['social', 'emotion', 'work', 'procrastination', 'relationship'];
+      
+      // 计算每个维度的分数
+      var dimensionScores = [];
+      for (var d = 0; d < dimensions.length; d++) {
+        var dim = dimensions[d];
+        var qList = [];
+        for (var qi = 0; qi < questions.length; qi++) {
+          if (questions[qi].dimension === dim) qList.push(questions[qi]);
+        }
+        var r = 0, e = 0, c = 0;
+        for (var qj = 0; qj < qList.length; qj++) {
+          var qq = qList[qj];
+          var questionIdx = -1;
+          for (var idx = 0; idx < questions.length; idx++) {
+            if (questions[idx] === qq) questionIdx = idx;
+          }
+          var selected = qq.options[answers[questionIdx]];
+          if (selected.type === 'rational') r++;
+          else if (selected.type === 'emotional') e++;
+          else c++;
+        }
+        var maxScore = Math.max(r, e, c);
+        dimensionScores.push(maxScore / qList.length);
+      }
+      
+      // 绘制背景网格
+      ctx.strokeStyle = '#dfe6e9';
+      ctx.lineWidth = 1;
+      for (var gi = 1; gi <= 4; gi++) {
+        ctx.beginPath();
+        for (var gj = 0; gj < 5; gj++) {
+          var angle = (gj * 72 - 90) * Math.PI / 180;
+          var x = centerX + Math.cos(angle) * radius * gi / 4;
+          var y = centerY + Math.sin(angle) * radius * gi / 4;
+          if (gj === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      
+      // 绘制轴线
+      for (var ai = 0; ai < 5; ai++) {
+        var aangle = (ai * 72 - 90) * Math.PI / 180;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(centerX + Math.cos(aangle) * radius, centerY + Math.sin(aangle) * radius);
+        ctx.stroke();
+        
+        // 绘制标签
+        var labelX = centerX + Math.cos(aangle) * (radius + 25);
+        var labelY = centerY + Math.sin(aangle) * (radius + 25);
+        ctx.fillStyle = '#2d3436';
+        ctx.font = '14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(labels[ai], labelX, labelY);
+      }
+      
+      // 绘制数据区域
+      ctx.beginPath();
+      for (var di = 0; di < 5; di++) {
+        var dangle = (di * 72 - 90) * Math.PI / 180;
+        var dx = centerX + Math.cos(dangle) * radius * dimensionScores[di];
+        var dy = centerY + Math.sin(dangle) * radius * dimensionScores[di];
+        if (di === 0) ctx.moveTo(dx, dy);
+        else ctx.lineTo(dx, dy);
+      }
+      ctx.closePath();
+      ctx.fillStyle = color + '40';
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      
+      // 绘制数据点
+      for (var pi = 0; pi < 5; pi++) {
+        var pangle = (pi * 72 - 90) * Math.PI / 180;
+        var px = centerX + Math.cos(pangle) * radius * dimensionScores[pi];
+        var py = centerY + Math.sin(pangle) * radius * dimensionScores[pi];
+        ctx.beginPath();
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+
+    // 渲染分数条
+    function renderScoreBars(scores) {
+      var container = document.getElementById('scoreContainer');
+      
+      container.innerHTML = 
+        '<div class="score-item">' +
+          '<div class="score-header">' +
+            '<span class="score-name">🧮 理性指数</span>' +
+            '<span class="score-value" style="color: var(--rational)">' + scores.rational + '/20</span>' +
+          '</div>' +
+          '<div class="score-bar">' +
+            '<div class="score-fill rational" style="width: ' + (scores.rational / 20 * 100) + '%"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="score-item">' +
+          '<div class="score-header">' +
+            '<span class="score-name">💗 情绪指数</span>' +
+            '<span class="score-value" style="color: var(--emotional)">' + scores.emotional + '/20</span>' +
+          '</div>' +
+          '<div class="score-bar">' +
+            '<div class="score-fill emotional" style="width: ' + (scores.emotional / 20 * 100) + '%"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="score-item">' +
+          '<div class="score-header">' +
+            '<span class="score-name">🍃 摆烂指数</span>' +
+            '<span class="score-value" style="color: var(--chill)">' + scores.chill + '/20</span>' +
+          '</div>' +
+          '<div class="score-bar">' +
+            '<div class="score-fill chill" style="width: ' + (scores.chill / 20 * 100) + '%"></div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 渲染解析
+    function renderAnalysis(typeInfo) {
+      var container = document.getElementById('analysisContainer');
+      
+      var strengthsHtml = '';
+      for (var si = 0; si < typeInfo.strengths.length; si++) {
+        strengthsHtml += '<li>' + typeInfo.strengths[si] + '</li>';
+      }
+      
+      var weaknessesHtml = '';
+      for (var wi = 0; wi < typeInfo.weaknesses.length; wi++) {
+        weaknessesHtml += '<li>' + typeInfo.weaknesses[wi] + '</li>';
+      }
+      
+      container.innerHTML = 
+        '<div class="analysis-card">' +
+          '<h4>📝 人格画像</h4>' +
+          '<p>' + typeInfo.desc + '</p>' +
+        '</div>' +
+        '<div class="analysis-card">' +
+          '<h4>✨ 你的优势</h4>' +
+          '<ul>' + strengthsHtml + '</ul>' +
+        '</div>' +
+        '<div class="analysis-card">' +
+          '<h4>⚠️ 注意盲区</h4>' +
+          '<ul>' + weaknessesHtml + '</ul>' +
+        '</div>' +
+        '<div class="analysis-card">' +
+          '<h4>💡 成长建议</h4>' +
+          '<p>' + typeInfo.advice + '</p>' +
+        '</div>';
+    }
+
+    // 渲染维度解析
+    function renderDimensions(dimensionScores) {
+      var container = document.getElementById('dimensionGrid');
+      var html = '';
+      
+      for (var dim in dimensionScores) {
+        var scores = dimensionScores[dim];
+        var info = dimensionAnalysis[dim];
+        var maxScore = Math.max(scores.rational, scores.emotional, scores.chill);
+        var dominant, tagClass, desc;
+        
+        if (scores.rational === maxScore) {
+          dominant = '理性';
+          tagClass = 'tag-rational';
+          desc = info.rational;
+        } else if (scores.emotional === maxScore) {
+          dominant = '情绪';
+          tagClass = 'tag-emotional';
+          desc = info.emotional;
+        } else {
+          dominant = '摆烂';
+          tagClass = 'tag-chill';
+          desc = info.chill;
+        }
+        
+        html += '<div class="dimension-card">' +
+          '<h5><span class="dimension-icon">' + info.icon + '</span>' + info.name + '</h5>' +
+          '<div class="dimension-score">' +
+            '<span class="dimension-tag ' + tagClass + '">' + dominant + '主导</span>' +
+            '<span style="color: var(--muted); font-size: 0.85rem">' + scores.rational + '/' + scores.emotional + '/' + scores.chill + '</span>' +
+          '</div>' +
+          '<p class="dimension-desc">' + desc + '</p>' +
+        '</div>';
+      }
+      
+      container.innerHTML = html;
+    }
+
+    // 重新测试
+    function restartTest() {
+      currentQuestion = 0;
+      answers = [];
+      document.getElementById('resultScreen').classList.remove('active');
+      document.getElementById('welcomeScreen').classList.add('active');
+    }
+
+    // 分享结果
+    function shareResult() {
+      var result = calculateResult();
+      var typeInfo = personalityTypes[result.type];
+      var text = '我在【互联网生存现状测试】中测出了「' + typeInfo.name + '」！' + typeInfo.subtitle + ' 快来测测你是哪种互联网人格吧！';
+      
+      if (navigator.share) {
+        navigator.share({
+          title: '互联网生存现状测试',
+          text: text,
+          url: window.location.href
+        });
+      } else {
+        navigator.clipboard.writeText(text).then(function() {
+          alert('结果已复制到剪贴板，快去分享给朋友吧！');
+        });
+      }
+    }
+  </script>
+</body>
+</html>
